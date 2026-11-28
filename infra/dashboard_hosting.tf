@@ -195,3 +195,54 @@ output "dashboard_deployer_role_arn" {
 }
 
 
+
+# 1. A.8.10 — Expire old dashboard versions & abort stale multipart uploads ($0.00/mo)
+resource "aws_s3_bucket_lifecycle_configuration" "dashboard" {
+  bucket = aws_s3_bucket.dashboard.id
+
+  rule {
+    id     = "expire-noncurrent-dashboard-versions"
+    status = "Enabled"
+
+    filter {}
+
+    noncurrent_version_expiration {
+      noncurrent_days = 30
+    }
+
+    abort_incomplete_multipart_upload {
+      days_after_initiation = 7
+    }
+  }
+}
+
+# 2. A.8.15 — Route dashboard S3 server access logs to existing access_logs sink ($0.00/mo)
+resource "aws_s3_bucket_logging" "dashboard" {
+  bucket        = aws_s3_bucket.dashboard.id
+  target_bucket = aws_s3_bucket.access_logs.id
+  target_prefix = "dashboard-access-logs/"
+  depends_on    = [aws_s3_bucket_policy.access_logs]
+}
+
+# 3. A.8.15 & A.8.16 — CloudFront Standard Logging (v2) to S3 in W3C format (no ACLs, no Parquet fees)
+resource "aws_cloudwatch_log_delivery_source" "cloudfront_dashboard" {
+  name         = "watchtower-dashboard-cf-logs"
+  log_type     = "ACCESS_LOGS"
+  resource_arn = aws_cloudfront_distribution.dashboard.arn
+}
+
+resource "aws_cloudwatch_log_delivery_destination" "cloudfront_dashboard_s3" {
+  name          = "watchtower-dashboard-cf-s3-dest"
+  output_format = "w3c"
+
+  delivery_destination_configuration {
+    destination_resource_arn = "${aws_s3_bucket.access_logs.arn}/cloudfront-logs"
+  }
+}
+
+resource "aws_cloudwatch_log_delivery" "cloudfront_dashboard" {
+  delivery_source_name     = aws_cloudwatch_log_delivery_source.cloudfront_dashboard.name
+  delivery_destination_arn = aws_cloudwatch_log_delivery_destination.cloudfront_dashboard_s3.arn
+
+  depends_on = [aws_s3_bucket_policy.access_logs]
+}
