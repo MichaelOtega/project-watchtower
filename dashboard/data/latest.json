@@ -2,25 +2,25 @@
   "project": "Watchtower CSPM",
   "framework": "ISO/IEC 27001:2022",
   "region": "us-east-1",
-  "scan_timestamp": "2026-11-28 09:34:47.248494",
+  "scan_timestamp": "2026-11-28 22:43:27.708460",
   "summary": {
     "total_evaluated": 273,
     "automated_total": 214,
-    "pass": 159,
-    "raw_fail": 55,
-    "open_fail": 7,
-    "risk_accepted": 33,
-    "not_applicable": 15,
+    "pass": 165,
+    "raw_fail": 49,
+    "open_fail": 0,
+    "risk_accepted": 32,
+    "not_applicable": 17,
     "manual": 59,
-    "raw_compliance_pct": 74.3,
-    "governed_compliance_pct": 96.7
+    "raw_compliance_pct": 77.1,
+    "governed_compliance_pct": 100.0
   },
   "domains": [
     {
       "name": "A.5 Organizational controls",
-      "pass": 48,
+      "pass": 49,
       "open_fail": 0,
-      "governed": 7,
+      "governed": 6,
       "manual": 22
     },
     {
@@ -39,9 +39,9 @@
     },
     {
       "name": "A.8 Technological controls",
-      "pass": 111,
-      "open_fail": 7,
-      "governed": 41,
+      "pass": 116,
+      "open_fail": 0,
+      "governed": 43,
       "manual": 15
     }
   ],
@@ -49,7 +49,7 @@
     "framework": "ISO/IEC 27001:2022",
     "owner": "Michael Loya (SecOps & GRC)",
     "review_cycle": "Quarterly",
-    "last_reviewed": "2026-11-24",
+    "last_reviewed": "2026-11-28",
     "budget_guardrail_usd": 1.0
   },
   "findings": [
@@ -74,11 +74,11 @@
       "objective_id": "A.8.3",
       "objective_name": "Information Access Restriction",
       "check_id": "accessanalyzer_enabled_without_findings",
-      "raw_status": "FAIL",
-      "effective_status": "FAIL",
+      "raw_status": "PASS",
+      "effective_status": "PASS",
       "severity": "Low",
       "resource": "watchtower-external-access-analyzer",
-      "details": "IAM Access Analyzer watchtower-external-access-analyzer has 1 active findings.",
+      "details": "IAM Access Analyzer watchtower-external-access-analyzer does not have active findings.",
       "governance": null
     },
     {
@@ -239,11 +239,16 @@
       "objective_name": "Data Masking",
       "check_id": "cloudfront_distributions_field_level_encryption_enabled",
       "raw_status": "FAIL",
-      "effective_status": "FAIL",
+      "effective_status": "NOT_APPLICABLE",
       "severity": "Low",
       "resource": "E11OFFEHWPLRUK",
       "details": "CloudFront Distribution E11OFFEHWPLRUK has Field Level Encryption disabled.",
-      "governance": null
+      "governance": {
+        "decision": "NOT_APPLICABLE",
+        "category": "Read-Only Static Architecture",
+        "rationale": "CloudFront Field-Level Encryption only encrypts client-submitted HTTP POST form fields and incurs per-request encryption fees. Distribution E11OFFEHWPLRUK serves a strictly read-only (GET/HEAD) static compliance dashboard with no form submissions, user credentials, or PII ingestion.",
+        "compensating_control": "End-to-end HTTPS (TLS 1.2+) enforced via CloudFront viewer redirect and private S3 Origin Access Control (OAC); dashboard telemetry contains zero PII or secrets."
+      }
     },
     {
       "control_id": "A.8.24",
@@ -253,11 +258,16 @@
       "objective_name": "Use of Cryptography",
       "check_id": "cloudfront_distributions_field_level_encryption_enabled",
       "raw_status": "FAIL",
-      "effective_status": "FAIL",
+      "effective_status": "NOT_APPLICABLE",
       "severity": "Low",
       "resource": "E11OFFEHWPLRUK",
       "details": "CloudFront Distribution E11OFFEHWPLRUK has Field Level Encryption disabled.",
-      "governance": null
+      "governance": {
+        "decision": "NOT_APPLICABLE",
+        "category": "Read-Only Static Architecture",
+        "rationale": "CloudFront Field-Level Encryption only encrypts client-submitted HTTP POST form fields and incurs per-request encryption fees. Distribution E11OFFEHWPLRUK serves a strictly read-only (GET/HEAD) static compliance dashboard with no form submissions, user credentials, or PII ingestion.",
+        "compensating_control": "End-to-end HTTPS (TLS 1.2+) enforced via CloudFront viewer redirect and private S3 Origin Access Control (OAC); dashboard telemetry contains zero PII or secrets."
+      }
     },
     {
       "control_id": "A.8.15",
@@ -266,11 +276,11 @@
       "objective_id": "A.8.15",
       "objective_name": "Logging",
       "check_id": "cloudfront_distributions_logging_enabled",
-      "raw_status": "FAIL",
-      "effective_status": "FAIL",
+      "raw_status": "PASS",
+      "effective_status": "PASS",
       "severity": "Medium",
       "resource": "E11OFFEHWPLRUK",
-      "details": "CloudFront Distribution E11OFFEHWPLRUK has logging disabled.",
+      "details": "CloudFront Distribution E11OFFEHWPLRUK has logging enabled via v2/CloudWatch.",
       "governance": null
     },
     {
@@ -280,11 +290,11 @@
       "objective_id": "A.8.16",
       "objective_name": "Monitoring Activities",
       "check_id": "cloudfront_distributions_logging_enabled",
-      "raw_status": "FAIL",
-      "effective_status": "FAIL",
+      "raw_status": "PASS",
+      "effective_status": "PASS",
       "severity": "Medium",
       "resource": "E11OFFEHWPLRUK",
-      "details": "CloudFront Distribution E11OFFEHWPLRUK has logging disabled.",
+      "details": "CloudFront Distribution E11OFFEHWPLRUK has logging enabled via v2/CloudWatch.",
       "governance": null
     },
     {
@@ -1398,17 +1408,12 @@
       "objective_id": "A.5.15",
       "objective_name": "Access Control",
       "check_id": "iam_avoid_root_usage",
-      "raw_status": "FAIL",
-      "effective_status": "RISK_ACCEPTED",
+      "raw_status": "PASS",
+      "effective_status": "PASS",
       "severity": "High",
       "resource": "<root_account>",
-      "details": "Root user in the account was last accessed 1 days ago.",
-      "governance": {
-        "decision": "RISK_ACCEPTED",
-        "category": "Historical Bootstrap Event",
-        "rationale": "Initial AWS account creation and billing activation required root sign-in within the lookback window.",
-        "compensating_control": "Root account is retired from daily operations; CloudWatch metric filter and alarm alert immediately on any future root usage."
-      }
+      "details": "Root user in the account wasn't accessed in the last 1 days.",
+      "governance": null
     },
     {
       "control_id": "A.5.18",
@@ -1482,7 +1487,7 @@
         "decision": "RISK_ACCEPTED",
         "category": "Bootstrap IaC Operations",
         "rationale": "Local Terraform bootstrap identity requires administrative permissions to provision IAM, CloudTrail, S3, and CloudWatch controls.",
-        "compensating_control": "Automated GitHub Actions scanning uses strictly read-only OIDC role (SecurityAudit + ViewOnlyAccess); admin profile is local-only and never stored in CI/CD."
+        "compensating_control": "CI/CD enforces segregation of duties via immutable GitHub OIDC trust claims: watchtower-prowler-scanner is strictly read-only (SecurityAudit + ViewOnlyAccess), while watchtower-dashboard-deployer is scoped solely to S3 sync on the dashboard bucket and CloudFront invalidation on E11OFFEHWPLRUK; the local Terraform admin profile is never stored in CI/CD."
       }
     },
     {
@@ -1501,7 +1506,7 @@
         "decision": "RISK_ACCEPTED",
         "category": "Bootstrap IaC Operations",
         "rationale": "Local Terraform bootstrap identity requires administrative permissions to provision IAM, CloudTrail, S3, and CloudWatch controls.",
-        "compensating_control": "Automated GitHub Actions scanning uses strictly read-only OIDC role (SecurityAudit + ViewOnlyAccess); admin profile is local-only and never stored in CI/CD."
+        "compensating_control": "CI/CD enforces segregation of duties via immutable GitHub OIDC trust claims: watchtower-prowler-scanner is strictly read-only (SecurityAudit + ViewOnlyAccess), while watchtower-dashboard-deployer is scoped solely to S3 sync on the dashboard bucket and CloudFront invalidation on E11OFFEHWPLRUK; the local Terraform admin profile is never stored in CI/CD."
       }
     },
     {
@@ -2346,7 +2351,7 @@
       "effective_status": "PASS",
       "severity": "Medium",
       "resource": "DatadogIntegrationRole",
-      "details": "IAM Role DatadogIntegrationRole accessed Bedrock 21 days ago (threshold: 60 days).",
+      "details": "IAM Role DatadogIntegrationRole accessed Bedrock 22 days ago (threshold: 60 days).",
       "governance": null
     },
     {
@@ -2505,7 +2510,7 @@
       "effective_status": "PASS",
       "severity": "Medium",
       "resource": "MichaelAdmin",
-      "details": "User MichaelAdmin has logged in to the console in the past 45 days (3 days).",
+      "details": "User MichaelAdmin has logged in to the console in the past 45 days (4 days).",
       "governance": null
     },
     {
@@ -2664,8 +2669,8 @@
       "governance": {
         "decision": "RISK_ACCEPTED",
         "category": "Single-Region Scope",
-        "rationale": "Cross-Region Replication introduces inter-region data transfer and duplicate storage costs for non-production audit logs.",
-        "compensating_control": "Single-region us-east-1 S3 Standard durability (11 nines across multiple AZs) with versioning enabled."
+        "rationale": "Cross-Region Replication introduces inter-region transfer and duplicate storage fees outside the $0.00/mo target ($1.00/mo AWS Budget alert threshold) for non-production logs and reproducible static dashboard assets.",
+        "compensating_control": "Single-region us-east-1 S3 Standard durability (11 nines across multiple AZs) with versioning enabled; dashboard assets and infrastructure are fully reproducible from GitHub and Terraform."
       }
     },
     {
@@ -2683,8 +2688,8 @@
       "governance": {
         "decision": "RISK_ACCEPTED",
         "category": "Single-Region Scope",
-        "rationale": "Cross-Region Replication introduces inter-region data transfer and duplicate storage costs for non-production audit logs.",
-        "compensating_control": "Single-region us-east-1 S3 Standard durability (11 nines across multiple AZs) with versioning enabled."
+        "rationale": "Cross-Region Replication introduces inter-region transfer and duplicate storage fees outside the $0.00/mo target ($1.00/mo AWS Budget alert threshold) for non-production logs and reproducible static dashboard assets.",
+        "compensating_control": "Single-region us-east-1 S3 Standard durability (11 nines across multiple AZs) with versioning enabled; dashboard assets and infrastructure are fully reproducible from GitHub and Terraform."
       }
     },
     {
@@ -2702,8 +2707,8 @@
       "governance": {
         "decision": "RISK_ACCEPTED",
         "category": "Single-Region Scope",
-        "rationale": "Cross-Region Replication introduces inter-region data transfer and duplicate storage costs for non-production audit logs.",
-        "compensating_control": "Single-region us-east-1 S3 Standard durability (11 nines across multiple AZs) with versioning enabled."
+        "rationale": "Cross-Region Replication introduces inter-region transfer and duplicate storage fees outside the $0.00/mo target ($1.00/mo AWS Budget alert threshold) for non-production logs and reproducible static dashboard assets.",
+        "compensating_control": "Single-region us-east-1 S3 Standard durability (11 nines across multiple AZs) with versioning enabled; dashboard assets and infrastructure are fully reproducible from GitHub and Terraform."
       }
     },
     {
@@ -2721,8 +2726,8 @@
       "governance": {
         "decision": "RISK_ACCEPTED",
         "category": "Single-Region Scope",
-        "rationale": "Cross-Region Replication introduces inter-region data transfer and duplicate storage costs for non-production audit logs.",
-        "compensating_control": "Single-region us-east-1 S3 Standard durability (11 nines across multiple AZs) with versioning enabled."
+        "rationale": "Cross-Region Replication introduces inter-region transfer and duplicate storage fees outside the $0.00/mo target ($1.00/mo AWS Budget alert threshold) for non-production logs and reproducible static dashboard assets.",
+        "compensating_control": "Single-region us-east-1 S3 Standard durability (11 nines across multiple AZs) with versioning enabled; dashboard assets and infrastructure are fully reproducible from GitHub and Terraform."
       }
     },
     {
@@ -3024,11 +3029,11 @@
       "objective_id": "A.8.10",
       "objective_name": "Information Deletion",
       "check_id": "s3_bucket_lifecycle_enabled",
-      "raw_status": "FAIL",
-      "effective_status": "FAIL",
+      "raw_status": "PASS",
+      "effective_status": "PASS",
       "severity": "Low",
       "resource": "watchtower-cspm-dashboard-********6822",
-      "details": "S3 Bucket watchtower-cspm-dashboard-********6822 does not have a lifecycle configuration enabled.",
+      "details": "S3 Bucket watchtower-cspm-dashboard-********6822 has a lifecycle configuration enabled.",
       "governance": null
     },
     {
@@ -3244,7 +3249,7 @@
         "category": "Recursive Logging Prevention",
         "resource_contains": "watchtower-access-logs",
         "rationale": "Enabling server access logging on the dedicated access-logs sink bucket itself creates an infinite recursive log-generation and billing loop.",
-        "compensating_control": "All primary workload and audit buckets (audit-vault, tfstate) enforce S3 Server Access Logging into this hardened, TLS-only, non-public sink bucket."
+        "compensating_control": "All primary workload and audit buckets (audit-vault, tfstate, cspm-dashboard) enforce S3 Server Access Logging into this hardened, TLS-only, non-public sink bucket."
       }
     },
     {
@@ -3268,11 +3273,11 @@
       "objective_id": "A.8.15",
       "objective_name": "Logging",
       "check_id": "s3_bucket_server_access_logging_enabled",
-      "raw_status": "FAIL",
-      "effective_status": "FAIL",
+      "raw_status": "PASS",
+      "effective_status": "PASS",
       "severity": "Medium",
       "resource": "watchtower-cspm-dashboard-********6822",
-      "details": "S3 Bucket watchtower-cspm-dashboard-********6822 has server access logging disabled.",
+      "details": "S3 Bucket watchtower-cspm-dashboard-********6822 has server access logging enabled.",
       "governance": null
     },
     {
