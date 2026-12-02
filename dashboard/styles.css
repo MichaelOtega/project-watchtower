@@ -523,3 +523,39 @@ main.container {
   .card { box-shadow: none; break-inside: avoid; }
   body { background: #ffffff; }
 }
+/* Plain-English Platform Overview Card */
+.platform-overview-card {
+  margin-bottom: 1.25rem;
+  padding: 1.1rem 1.35rem;
+  border: 1px solid rgba(56, 189, 248, 0.22);
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease, background-color 0.22s ease;
+}
+
+.platform-overview-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(56, 189, 248, 0.65);
+  box-shadow: 0 10px 26px rgba(2, 132, 199, 0.2);
+}
+
+.overview-header {
+  margin-bottom: 0.4rem;
+}
+
+.overview-tag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #38bdf8;
+}
+
+.overview-copy {
+  margin: 0;
+  font-size: 0.93rem;
+  line-height: 1.6;
+  color: #cbd5e1;
+}
+
+.overview-copy strong {
+  color: #f8fafc;
+}
