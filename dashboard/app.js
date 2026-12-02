@@ -57,7 +57,7 @@
     const meta = latest.risk_register_meta || {};
     document.getElementById("projectTitle").textContent = latest.project || "Watchtower CSPM";
     document.getElementById("frameworkBadge").textContent = latest.framework || meta.framework || "ISO/IEC 27001:2022";
-    document.getElementById("regionBadge").textContent = `AWS ${latest.region || "us-east-1"}`;
+    document.getElementById("regionBadge").textContent = "AWS";
     const guardrail = meta.budget_guardrail_usd != null ? `$${Number(meta.budget_guardrail_usd).toFixed(2)}/mo cap` : "$0.00/mo";
 document.getElementById("budgetBadge").textContent = "FinOps";
     document.getElementById("lastScanBadge").textContent = `Last Scan: ${formatTimestamp(latest.scan_timestamp)}`;
