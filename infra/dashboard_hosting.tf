@@ -246,3 +246,22 @@ resource "aws_cloudwatch_log_delivery" "cloudfront_dashboard" {
 
   depends_on = [aws_s3_bucket_policy.access_logs]
 }
+# 4. Custom Domain SSL Certificate (us-east-1 required for CloudFront — $0.00/mo)
+resource "aws_acm_certificate" "dashboard" {
+  domain_name       = "watchtower.michaelloya.me"
+  validation_method = "DNS"
+
+  lifecycle {
+    create_before_destroy = true
+  }
+}
+
+output "acm_dns_validation_records" {
+  value = [
+    for dvo in aws_acm_certificate.dashboard.domain_validation_options : {
+      name  = dvo.resource_record_name
+      type  = dvo.resource_record_type
+      value = dvo.resource_record_value
+    }
+  ]
+}
