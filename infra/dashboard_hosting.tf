@@ -1,4 +1,4 @@
-﻿data "aws_caller_identity" "dashboard_current" {}
+data "aws_caller_identity" "dashboard_current" {}
 
 locals {
   dashboard_bucket_name = "watchtower-cspm-dashboard-${data.aws_caller_identity.dashboard_current.account_id}"
@@ -50,6 +50,7 @@ resource "aws_cloudfront_distribution" "dashboard" {
   default_root_object = "index.html"
   price_class         = "PriceClass_100"
   comment             = "Watchtower CSPM ISO/IEC 27001:2022 Portal"
+  aliases             = ["watchtower.michaelloya.me"]
 
   origin {
     domain_name              = aws_s3_bucket.dashboard.bucket_regional_domain_name
@@ -74,7 +75,9 @@ resource "aws_cloudfront_distribution" "dashboard" {
   }
 
   viewer_certificate {
-    cloudfront_default_certificate = true
+    acm_certificate_arn      = aws_acm_certificate.dashboard.arn
+    ssl_support_method       = "sni-only"
+    minimum_protocol_version = "TLSv1.2_2021"
   }
 }
 
