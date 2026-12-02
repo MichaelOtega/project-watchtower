@@ -2,17 +2,17 @@
   "project": "Watchtower CSPM",
   "framework": "ISO/IEC 27001:2022",
   "region": "us-east-1",
-  "scan_timestamp": "2026-12-01 18:15:42.479911",
+  "scan_timestamp": "2026-12-02 23:31:12.300837",
   "summary": {
-    "total_evaluated": 273,
-    "automated_total": 214,
-    "pass": 165,
+    "total_evaluated": 274,
+    "automated_total": 215,
+    "pass": 166,
     "raw_fail": 49,
     "open_fail": 0,
     "risk_accepted": 32,
     "not_applicable": 17,
     "manual": 59,
-    "raw_compliance_pct": 77.1,
+    "raw_compliance_pct": 77.2,
     "governed_compliance_pct": 100.0
   },
   "domains": [
@@ -39,7 +39,7 @@
     },
     {
       "name": "A.8 Technological controls",
-      "pass": 116,
+      "pass": 117,
       "open_fail": 0,
       "governed": 43,
       "manual": 15
@@ -107,6 +107,20 @@
       "severity": "Medium",
       "resource": "********6822",
       "details": "Login to the AWS Console. Choose your account name on the top right of the window -> My Account -> Alternate Contacts -> Security Section.",
+      "governance": null
+    },
+    {
+      "control_id": "A.8.5",
+      "control_name": "Secure Authentication",
+      "category": "A.8 Technological controls",
+      "objective_id": "A.8.5",
+      "objective_name": "Secure Authentication",
+      "check_id": "acm_certificates_expiration_check",
+      "raw_status": "PASS",
+      "effective_status": "PASS",
+      "severity": "High",
+      "resource": "8c95897c-e034-4dd1-8388-7ed3e9d0d8be",
+      "details": "ACM Certificate 8c95897c-e034-4dd1-8388-7ed3e9d0d8be for watchtower.michaelloya.me expires in 197 days.",
       "governance": null
     },
     {
@@ -2351,7 +2365,7 @@
       "effective_status": "PASS",
       "severity": "Medium",
       "resource": "DatadogIntegrationRole",
-      "details": "IAM Role DatadogIntegrationRole accessed Bedrock 25 days ago (threshold: 60 days).",
+      "details": "IAM Role DatadogIntegrationRole accessed Bedrock 26 days ago (threshold: 60 days).",
       "governance": null
     },
     {
@@ -2510,7 +2524,7 @@
       "effective_status": "PASS",
       "severity": "Medium",
       "resource": "MichaelAdmin",
-      "details": "User MichaelAdmin has logged in to the console in the past 45 days (6 days).",
+      "details": "User MichaelAdmin has logged in to the console in the past 45 days (8 days).",
       "governance": null
     },
     {
