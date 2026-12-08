@@ -160,5 +160,14 @@
     "governed": 49,
     "raw_compliance_pct": 77.2,
     "governed_compliance_pct": 100.0
+  },
+  {
+    "timestamp": "2026-12-08 12:31:52.252498",
+    "pass": 166,
+    "raw_fail": 49,
+    "open_fail": 0,
+    "governed": 49,
+    "raw_compliance_pct": 77.2,
+    "governed_compliance_pct": 100.0
   }
 ]
