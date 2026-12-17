@@ -2,7 +2,7 @@
   "project": "Watchtower CSPM",
   "framework": "ISO/IEC 27001:2022",
   "region": "us-east-1",
-  "scan_timestamp": "2026-12-16 12:58:10.333270",
+  "scan_timestamp": "2026-12-17 07:53:43.327236",
   "summary": {
     "total_evaluated": 274,
     "automated_total": 215,
@@ -2332,7 +2332,7 @@
       "effective_status": "PASS",
       "severity": "Medium",
       "resource": "AWSServiceRoleForResourceExplorer",
-      "details": "IAM Role AWSServiceRoleForResourceExplorer accessed Bedrock 2 days ago (threshold: 60 days).",
+      "details": "IAM Role AWSServiceRoleForResourceExplorer accessed Bedrock 0 days ago (threshold: 60 days).",
       "governance": null
     },
     {
@@ -2524,7 +2524,7 @@
       "effective_status": "PASS",
       "severity": "Medium",
       "resource": "MichaelAdmin",
-      "details": "User MichaelAdmin has logged in to the console in the past 45 days (21 days).",
+      "details": "User MichaelAdmin has logged in to the console in the past 45 days (22 days).",
       "governance": null
     },
     {
