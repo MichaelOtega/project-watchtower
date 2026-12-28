@@ -2,25 +2,25 @@
   "project": "Watchtower CSPM",
   "framework": "ISO/IEC 27001:2022",
   "region": "us-east-1",
-  "scan_timestamp": "2026-12-27 07:57:15.765311",
+  "scan_timestamp": "2026-12-28 08:58:37.390303",
   "summary": {
     "total_evaluated": 274,
     "automated_total": 215,
-    "pass": 166,
-    "raw_fail": 49,
+    "pass": 165,
+    "raw_fail": 50,
     "open_fail": 0,
-    "risk_accepted": 32,
+    "risk_accepted": 33,
     "not_applicable": 17,
     "manual": 59,
-    "raw_compliance_pct": 77.2,
+    "raw_compliance_pct": 76.7,
     "governed_compliance_pct": 100.0
   },
   "domains": [
     {
       "name": "A.5 Organizational controls",
-      "pass": 49,
+      "pass": 48,
       "open_fail": 0,
-      "governed": 6,
+      "governed": 7,
       "manual": 22
     },
     {
@@ -120,7 +120,7 @@
       "effective_status": "PASS",
       "severity": "High",
       "resource": "8c95897c-e034-4dd1-8388-7ed3e9d0d8be",
-      "details": "ACM Certificate 8c95897c-e034-4dd1-8388-7ed3e9d0d8be for watchtower.michaelloya.me expires in 173 days.",
+      "details": "ACM Certificate 8c95897c-e034-4dd1-8388-7ed3e9d0d8be for watchtower.michaelloya.me expires in 172 days.",
       "governance": null
     },
     {
@@ -1422,12 +1422,17 @@
       "objective_id": "A.5.15",
       "objective_name": "Access Control",
       "check_id": "iam_avoid_root_usage",
-      "raw_status": "PASS",
-      "effective_status": "PASS",
+      "raw_status": "FAIL",
+      "effective_status": "RISK_ACCEPTED",
       "severity": "High",
       "resource": "<root_account>",
-      "details": "Root user in the account wasn't accessed in the last 1 days.",
-      "governance": null
+      "details": "Root user in the account was last accessed 0 days ago.",
+      "governance": {
+        "decision": "RISK_ACCEPTED",
+        "category": "Historical Bootstrap Event",
+        "rationale": "Initial AWS account creation and billing activation required root sign-in within the lookback window.",
+        "compensating_control": "Root account is retired from daily operations; CloudWatch metric filter and alarm alert immediately on any future root usage."
+      }
     },
     {
       "control_id": "A.5.18",
@@ -2332,7 +2337,7 @@
       "effective_status": "PASS",
       "severity": "Medium",
       "resource": "AWSServiceRoleForResourceExplorer",
-      "details": "IAM Role AWSServiceRoleForResourceExplorer accessed Bedrock 0 days ago (threshold: 60 days).",
+      "details": "IAM Role AWSServiceRoleForResourceExplorer accessed Bedrock 1 days ago (threshold: 60 days).",
       "governance": null
     },
     {
@@ -2365,7 +2370,7 @@
       "effective_status": "PASS",
       "severity": "Medium",
       "resource": "DatadogIntegrationRole",
-      "details": "IAM Role DatadogIntegrationRole accessed Bedrock 50 days ago (threshold: 60 days).",
+      "details": "IAM Role DatadogIntegrationRole accessed Bedrock 51 days ago (threshold: 60 days).",
       "governance": null
     },
     {
@@ -2524,7 +2529,7 @@
       "effective_status": "PASS",
       "severity": "Medium",
       "resource": "MichaelAdmin",
-      "details": "User MichaelAdmin has logged in to the console in the past 45 days (32 days).",
+      "details": "User MichaelAdmin has logged in to the console in the past 45 days (0 days).",
       "governance": null
     },
     {
