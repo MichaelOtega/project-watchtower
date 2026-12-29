@@ -1,14 +1,5 @@
 [
   {
-    "timestamp": "2026-11-28 22:43:27.708460",
-    "pass": 165,
-    "raw_fail": 49,
-    "open_fail": 0,
-    "governed": 49,
-    "raw_compliance_pct": 77.1,
-    "governed_compliance_pct": 100.0
-  },
-  {
     "timestamp": "2026-11-29 09:36:28.657120",
     "pass": 165,
     "raw_fail": 49,
@@ -262,6 +253,15 @@
   },
   {
     "timestamp": "2026-12-28 08:58:37.390303",
+    "pass": 165,
+    "raw_fail": 50,
+    "open_fail": 0,
+    "governed": 50,
+    "raw_compliance_pct": 76.7,
+    "governed_compliance_pct": 100.0
+  },
+  {
+    "timestamp": "2026-12-29 08:56:40.408182",
     "pass": 165,
     "raw_fail": 50,
     "open_fail": 0,
