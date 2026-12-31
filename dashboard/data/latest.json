@@ -2,7 +2,7 @@
   "project": "Watchtower CSPM",
   "framework": "ISO/IEC 27001:2022",
   "region": "us-east-1",
-  "scan_timestamp": "2026-12-30 08:47:22.636125",
+  "scan_timestamp": "2026-12-31 08:45:03.932038",
   "summary": {
     "total_evaluated": 274,
     "automated_total": 215,
@@ -120,7 +120,7 @@
       "effective_status": "PASS",
       "severity": "High",
       "resource": "8c95897c-e034-4dd1-8388-7ed3e9d0d8be",
-      "details": "ACM Certificate 8c95897c-e034-4dd1-8388-7ed3e9d0d8be for watchtower.michaelloya.me expires in 170 days.",
+      "details": "ACM Certificate 8c95897c-e034-4dd1-8388-7ed3e9d0d8be for watchtower.michaelloya.me expires in 169 days.",
       "governance": null
     },
     {
@@ -2365,7 +2365,7 @@
       "effective_status": "PASS",
       "severity": "Medium",
       "resource": "DatadogIntegrationRole",
-      "details": "IAM Role DatadogIntegrationRole accessed Bedrock 53 days ago (threshold: 60 days).",
+      "details": "IAM Role DatadogIntegrationRole accessed Bedrock 54 days ago (threshold: 60 days).",
       "governance": null
     },
     {
@@ -2524,7 +2524,7 @@
       "effective_status": "PASS",
       "severity": "Medium",
       "resource": "MichaelAdmin",
-      "details": "User MichaelAdmin has logged in to the console in the past 45 days (2 days).",
+      "details": "User MichaelAdmin has logged in to the console in the past 45 days (3 days).",
       "governance": null
     },
     {
